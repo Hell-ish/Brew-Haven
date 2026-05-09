@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven — Artisan Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0f0f0f;
+    --deep: #161616;
+    --card: #1e1c1a;
+    --yellow: #facc15;
+    --yellow-dark: #d4a800;
+    --white: #ffffff;
+    --muted: #a89a88;
+    --border: rgba(250,204,21,0.15);
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    background: rgba(250,204,21,0.08);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.75;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .btn-primary:hover { background: #ffe033; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(250,204,21,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 18px 0;
+    background: rgba(15,15,15,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: padding 0.3s;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--yellow); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--yellow);
+    transition: right 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { right: 0; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; border-radius: 2px; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(250,204,21,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(250,204,21,0.04) 0%, transparent 60%);
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+    padding: 60px 0;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 22px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--yellow);
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 420px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.5px; }
+  .hero-image {
+    position: relative;
+    animation: fadeIn 1s 0.2s ease both;
+  }
+  .hero-img-wrap {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 6s ease;
+  }
+  .hero-img-wrap:hover img { transform: scale(1.04); }
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(250,204,21,0.08) 0%, transparent 60%);
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 24px;
+    left: -24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-badge .icon { font-size: 1.8rem; }
+  .hero-badge .text { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .hero-badge .text strong { display: block; color: var(--white); font-weight: 500; }
+  .hero-badge2 {
+    position: absolute;
+    top: 32px;
+    right: -20px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(250,204,21,0.3);
+    animation: float 4s 1.5s ease-in-out infinite;
+  }
+  .hero-badge2 .big { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; line-height: 1; }
+  .hero-badge2 .small { font-size: 0.72rem; font-weight: 500; margin-top: 2px; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: 100px 0;
+    background: var(--deep);
+    position: relative;
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .about-img-col { position: relative; }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img-accent {
+    position: absolute;
+    bottom: -28px;
+    right: -28px;
+    width: 55%;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid var(--deep);
+  }
+  .about-img-accent img { width: 100%; height: 100%; object-fit: cover; }
+  .about-years {
+    position: absolute;
+    top: 28px;
+    left: -20px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .about-years .big { font-family: 'Playfair Display', serif; font-size: 2.2rem; line-height: 1; }
+  .about-years .small { font-size: 0.72rem; }
+  .about-text { padding-bottom: 30px; }
+  .about-body { color: var(--muted); margin-bottom: 28px; line-height: 1.8; }
+  .about-features { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .about-feat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.85);
+  }
+  .about-feat .dot {
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── MENU ─── */
+  #menu { padding: 100px 0; }
+  .menu-header { text-align: center; margin-bottom: 60px; }
+  .menu-header .section-sub { margin: 0 auto; }
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+    font-weight: 500;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .menu-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    cursor: pointer;
+    display: none;
+  }
+  .menu-card.visible { display: block; }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    border-color: rgba(250,204,21,0.25);
+  }
+  .menu-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+  .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .menu-card:hover .menu-img img { transform: scale(1.08); }
+  .menu-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+  .menu-body { padding: 20px 22px 24px; }
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .menu-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+  .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-price { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--yellow); }
+  .menu-add {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(250,204,21,0.1);
+    border: 1px solid var(--border);
+    color: var(--yellow);
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .menu-add:hover { background: var(--yellow); color: var(--black); }
+
+  /* ─── FEATURES ─── */
+  #features {
+    padding: 100px 0;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  #features::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250,204,21,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .features-header { text-align: center; margin-bottom: 60px; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .feature-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    transition: border-color 0.3s, transform 0.3s;
+    text-align: center;
+  }
+  .feature-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .feature-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    background: rgba(250,204,21,0.08);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 20px;
+  }
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .feature-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { padding: 100px 0; }
+  .testimonials-header { text-align: center; margin-bottom: 60px; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testi-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .testi-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 0.5;
+    color: var(--yellow);
+    opacity: 0.4;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .testi-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-text { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.75; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--border);
+  }
+  .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-name { font-weight: 500; font-size: 0.9rem; }
+  .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 100px 0;
+    background: var(--deep);
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .contact-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(250,204,21,0.08);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 4px; }
+  .contact-detail-val { font-size: 0.95rem; color: var(--white); }
+  .contact-form-wrap {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 40px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.25s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: rgba(250,204,21,0.4); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group textarea { height: 120px; }
+  .hours-block {
+    margin-top: 36px;
+    background: rgba(250,204,21,0.05);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .hours-title { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 14px; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row span:last-child { color: var(--white); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding: 60px 0 28px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 52px;
+  }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; margin-top: 14px; line-height: 1.75; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+  .social-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .social-icon:hover { background: var(--yellow); border-color: var(--yellow); }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    color: var(--muted);
+    font-size: 0.87rem;
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .footer-col ul li a:hover { color: var(--yellow); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy { color: var(--muted); font-size: 0.82rem; }
+  .footer-copy span { color: var(--yellow); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+  .divider-icon { color: var(--yellow); font-size: 1.1rem; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .hero-inner, .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-image { order: -1; }
+    .hero-img-wrap { aspect-ratio: 16/10; }
+    .hero-badge { left: 12px; }
+    .hero-badge2 { right: 12px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .about-img-accent { bottom: -20px; right: -16px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--deep); padding: 24px; flex-direction: column; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .hero-buttons { flex-direction: column; align-items: flex-start; }
+    .contact-form-wrap { padding: 24px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    nav { padding: 14px 0; }
+    section, #home { scroll-margin-top: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="logo">Brew Haven <span>☕</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="font-size:0.85rem;padding:11px 24px;">Book Table</a>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="tag">Est. 2018 · Mumbai, India</span>
+        <h1>Good Coffee,<br><em>Good Mood</em> ☕</h1>
+        <p class="hero-sub">Freshly brewed coffee made with love, using single-origin beans sourced directly from the finest farms around the world.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu →</a>
+          <a href="#contact" class="btn btn-outline">Book a Table</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">12K+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="stat-num">48+</div>
+            <div class="stat-label">Menu Items</div>
+          </div>
+          <div>
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Coffee being poured">
+        </div>
+        <div class="hero-badge">
+          <div class="icon">🌱</div>
+          <div class="text">
+            <strong>100% Organic</strong>
+            Single origin beans
+          </div>
+        </div>
+        <div class="hero-badge2">
+          <div class="big">#1</div>
+          <div class="small">Rated Café</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-col reveal">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=700&q=80" alt="Café interior">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&q=80" alt="Coffee details">
+        </div>
+        <div class="about-years">
+          <div class="big">6+</div>
+          <div class="small">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <span class="tag">Our Story</span>
+        <h2 class="section-title">About Our<br>Café</h2>
+        <p class="about-body">We believe every cup of coffee tells a story. Brew Haven was born from a simple idea — to create a space where great coffee meets warm conversation. We serve handcrafted beverages using premium single-origin beans, roasted fresh to bring out the distinct flavours of each origin.</p>
+        <p class="about-body">Our baristas are artisans who treat every pour with care, precision, and a touch of passion. Whether you're starting your morning or winding down your evening, we have the perfect brew waiting for you.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="dot"></div>Direct-trade relationships with farmers in Colombia, Ethiopia & India</div>
+          <div class="about-feat"><div class="dot"></div>In-house roasted micro-batches for peak freshness</div>
+          <div class="about-feat"><div class="dot"></div>Trained baristas with specialty coffee certification</div>
+          <div class="about-feat"><div class="dot"></div>Cozy, WiFi-friendly space for work or leisure</div>
+        </div>
+        <a href="#menu" class="btn btn-primary" style="margin-top:36px;">Explore Our Menu →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <span class="tag">Curated Selection</span>
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-sub">From bold espressos to delicate pour-overs, every item is crafted with intention and served with care.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="tab-btn" onclick="filterMenu('coffee', this)">☕ Coffee</button>
+      <button class="tab-btn" onclick="filterMenu('drink', this)">🧋 Drinks</button>
+      <button class="tab-btn" onclick="filterMenu('dessert', this)">🍰 Desserts</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Coffee -->
+      <div class="menu-card visible" data-cat="coffee">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Cappuccino">
+          <span class="menu-badge">Bestseller</span>
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Cappuccino</div>
+          <div class="menu-desc">Velvety microfoam over rich espresso. A timeless Italian classic.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹150</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="coffee">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Latte">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Café Latte</div>
+          <div class="menu-desc">Smooth steamed milk blended with double-shot espresso. Silky perfection.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹180</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="coffee">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1508108712903-49b7ef9b1df8?w=500&q=80" alt="Cold Brew">
+          <span class="menu-badge">Popular</span>
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Cold Brew</div>
+          <div class="menu-desc">Slow-steeped 18-hour cold brew, smooth, bold, zero bitterness.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹220</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="coffee">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80" alt="Espresso">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Double Espresso</div>
+          <div class="menu-desc">Pure, concentrated intensity. Two shots of our signature house blend.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹120</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <!-- Drinks -->
+      <div class="menu-card visible" data-cat="drink">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80" alt="Matcha Latte">
+          <span class="menu-badge">New</span>
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Matcha Latte</div>
+          <div class="menu-desc">Ceremonial grade matcha whisked with oat milk. Earthy and calming.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹200</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="drink">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Strawberry Smoothie">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Berry Smoothie</div>
+          <div class="menu-desc">Blended strawberry, blueberry and banana with yogurt. Pure joy.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹190</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="drink">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&q=80" alt="Lemonade">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Mint Lemonade</div>
+          <div class="menu-desc">House-pressed lemon juice with fresh mint and a hint of ginger.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹140</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <!-- Desserts -->
+      <div class="menu-card visible" data-cat="dessert">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80" alt="Tiramisu">
+          <span class="menu-badge">Chef's Pick</span>
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Classic Tiramisu</div>
+          <div class="menu-desc">Layers of espresso-soaked ladyfingers and mascarpone. Indulgent.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹280</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="dessert">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Croissant">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Butter Croissant</div>
+          <div class="menu-desc">Flaky, golden, fresh-baked every morning. Pairs perfectly with a latte.</div>
+          <div class="menu-footer">
+            <span class="menu-price">₹160</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <span class="tag">Why Choose Us</span>
+      <h2 class="section-title">The Brew Haven<br>Difference</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-title">Fresh Ingredients</div>
+        <div class="feature-desc">Every ingredient is sourced fresh daily. No compromises on quality, ever.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🛋️</div>
+        <div class="feature-title">Cozy Environment</div>
+        <div class="feature-desc">A warm, inviting space designed for comfort — perfect for work or unwinding.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Fast Service</div>
+        <div class="feature-desc">Your order ready in minutes, without cutting any corners on craft.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Premium Quality</div>
+        <div class="feature-desc">Award-winning baristas using specialty-grade, single-origin coffee beans.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="tag">Customer Love</span>
+      <h2 class="section-title">What People Say</h2>
+      <p class="section-sub" style="margin:0 auto;">Real reviews from our regulars who keep coming back for more.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Hands down the best coffee in Mumbai. The cold brew is absolutely incredible — smooth, rich, and not too acidic. This place has become my second home. I come here every single morning.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Rahul&backgroundColor=b6e3f4" alt="Rahul">
+          </div>
+          <div>
+            <div class="testi-name">Rahul S.</div>
+            <div class="testi-role">Product Designer, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Amazing ambience and incredible service. The baristas here actually know your name after your second visit. The tiramisu is divine — I've never had better. Highly recommend to everyone!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Priya&backgroundColor=ffdfbf" alt="Priya">
+          </div>
+          <div>
+            <div class="testi-name">Priya K.</div>
+            <div class="testi-role">Freelance Writer, Bandra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Brew Haven is where I close all my important deals. The WiFi is fast, the coffee is even faster, and the atmosphere inspires focus. It's been my go-to office for over two years now.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Arjun&backgroundColor=c0aede" alt="Arjun">
+          </div>
+          <div>
+            <div class="testi-name">Arjun M.</div>
+            <div class="testi-role">Startup Founder, Andheri</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <span class="tag">Get In Touch</span>
+        <h2 class="section-title">Visit Us or<br>Reserve a Table</h2>
+        <p class="section-sub" style="margin-bottom:40px;">We'd love to have you. Walk in anytime or book ahead to guarantee your favourite spot.</p>
+        <div class="contact-detail">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-detail-label">Address</div>
+            <div class="contact-detail-val">42, Carter Road, Bandra West<br>Mumbai, Maharashtra 400050</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon-wrap">📞</div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon-wrap">✉️</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val">hello@brewhaven.in</div>
+          </div>
+        </div>
+        <div class="hours-block">
+          <div class="hours-title">Opening Hours ☕</div>
+          <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 10:00 PM</span></div>
+          <div class="hours-row"><span>Saturday</span><span>8:00 AM – 11:00 PM</span></div>
+          <div class="hours-row"><span>Sunday</span><span>9:00 AM – 9:00 PM</span></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:24px;">Reserve Your Table</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Rahul">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="rahul@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Any dietary needs or special arrangements?"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="this.textContent='Reservation Sent! ✓';this.style.background='#22c55e';setTimeout(()=>{this.textContent='Reserve Table →';this.style.background='';},3000)">Reserve Table →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Brew Haven <span>☕</span></a>
+        <p>Good coffee, good mood. A neighbourhood café where every cup is crafted with love and every guest feels at home.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="Facebook">👍</a>
+          <a href="#" class="social-icon" title="Twitter">🐦</a>
+          <a href="#" class="social-icon" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Menu</h4>
+        <ul>
+          <li><a href="#menu">Espresso Drinks</a></li>
+          <li><a href="#menu">Cold Brew</a></li>
+          <li><a href="#menu">Specialty Drinks</a></li>
+          <li><a href="#menu">Desserts & Food</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Bandra West, Mumbai</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@brewhaven.in">hello@brewhaven.in</a></li>
+          <li><a href="#contact">Book a Table</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Brew Haven</span>. All rights reserved. Made with ☕ in Mumbai.</p>
+      <p class="footer-copy" style="font-size:0.78rem;">Privacy Policy · Terms of Service</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Menu tabs filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('visible', show);
+      card.style.animation = show ? 'fadeUp 0.4s ease both' : '';
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Navbar shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 40 ? '12px 0' : '18px 0';
+  });
+
+  // Add to cart feedback
+  document.querySelectorAll('.menu-add').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.textContent;
+      this.textContent = '✓';
+      this.style.background = 'var(--yellow)';
+      this.style.color = 'var(--black)';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+        this.style.color = '';
+      }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
